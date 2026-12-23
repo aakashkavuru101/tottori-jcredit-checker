@@ -6,6 +6,15 @@
   6
  ],
  "method": "read by eye from page images; areas sum to the plan's 76.86 ha",
+ "methodology_version": "2.1",
+ "municipality": "日野町",
+ "ownership": "都道府県",
+ "age_fiscal_year": 2013,
+ "register_fiscal_year": 2025,
+ "register_file": "r6shinrinbo_tottori.csv",
+ "map_file": "r6shinrinkeikakuzu_tottori.zip",
+ "species_file": "tree_species_31402.gpkg",
+ "species_layer": "tree_species_31402_hino",
  "areas": [
   {
    "area_no": "1",
@@ -14,8 +23,9 @@
     "イ"
    ],
    "species": "スギ",
-   "age_fy2013": 45,
-   "area_ha": 3.81
+   "area_ha": 3.81,
+   "age": 45,
+   "page": 5
   },
   {
    "area_no": "2",
@@ -24,8 +34,9 @@
     "ニ"
    ],
    "species": "スギ",
-   "age_fy2013": 51,
-   "area_ha": 3.71
+   "area_ha": 3.71,
+   "age": 51,
+   "page": 5
   },
   {
    "area_no": "3",
@@ -34,8 +45,9 @@
     "ト"
    ],
    "species": "スギ",
-   "age_fy2013": 45,
-   "area_ha": 3.58
+   "area_ha": 3.58,
+   "age": 45,
+   "page": 5
   },
   {
    "area_no": "4",
@@ -45,8 +57,9 @@
     "ヌ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 44,
-   "area_ha": 9.83
+   "area_ha": 9.83,
+   "age": 44,
+   "page": 5
   },
   {
    "area_no": "5",
@@ -55,8 +68,9 @@
     "ロ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 44,
-   "area_ha": 5.6
+   "area_ha": 5.6,
+   "age": 44,
+   "page": 5
   },
   {
    "area_no": "6",
@@ -65,8 +79,9 @@
     "ヘ"
    ],
    "species": "スギ",
-   "age_fy2013": 52,
-   "area_ha": 0.39
+   "area_ha": 0.39,
+   "age": 52,
+   "page": 5
   },
   {
    "area_no": "7",
@@ -76,8 +91,9 @@
     "チ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 44,
-   "area_ha": 5.93
+   "area_ha": 5.93,
+   "age": 44,
+   "page": 5
   },
   {
    "area_no": "8",
@@ -86,8 +102,9 @@
     "ホ"
    ],
    "species": "スギ",
-   "age_fy2013": 43,
-   "area_ha": 1.77
+   "area_ha": 1.77,
+   "age": 43,
+   "page": 5
   },
   {
    "area_no": "9",
@@ -96,8 +113,9 @@
     "ニ"
    ],
    "species": "スギ",
-   "age_fy2013": 65,
-   "area_ha": 0.52
+   "area_ha": 0.52,
+   "age": 65,
+   "page": 5
   },
   {
    "area_no": "10",
@@ -106,8 +124,9 @@
     "イ"
    ],
    "species": "スギ",
-   "age_fy2013": 57,
-   "area_ha": 3.11
+   "area_ha": 3.11,
+   "age": 57,
+   "page": 5
   },
   {
    "area_no": "11",
@@ -116,8 +135,9 @@
     "ソ"
    ],
    "species": "スギ",
-   "age_fy2013": 55,
-   "area_ha": 4.63
+   "area_ha": 4.63,
+   "age": 55,
+   "page": 5
   },
   {
    "area_no": "12",
@@ -126,8 +146,9 @@
     "ム"
    ],
    "species": "スギ",
-   "age_fy2013": 54,
-   "area_ha": 0.36
+   "area_ha": 0.36,
+   "age": 54,
+   "page": 5
   },
   {
    "area_no": "13",
@@ -136,8 +157,9 @@
     "ヌ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 50,
-   "area_ha": 3.5
+   "area_ha": 3.5,
+   "age": 50,
+   "page": 5
   },
   {
    "area_no": "14",
@@ -146,8 +168,9 @@
     "ル"
    ],
    "species": "スギ",
-   "age_fy2013": 50,
-   "area_ha": 1.62
+   "area_ha": 1.62,
+   "age": 50,
+   "page": 5
   },
   {
    "area_no": "15",
@@ -156,8 +179,9 @@
     "ロ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 49,
-   "area_ha": 3.19
+   "area_ha": 3.19,
+   "age": 49,
+   "page": 5
   },
   {
    "area_no": "16",
@@ -166,8 +190,9 @@
     "ル"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 27,
-   "area_ha": 0.66
+   "area_ha": 0.66,
+   "age": 27,
+   "page": 5
   },
   {
    "area_no": "17",
@@ -177,8 +202,9 @@
     "チ"
    ],
    "species": "スギ/ヒノキ",
-   "age_fy2013": 27,
-   "area_ha": 1.77
+   "area_ha": 1.77,
+   "age": 27,
+   "page": 5
   },
   {
    "area_no": "18",
@@ -188,8 +214,9 @@
     "ツ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 43,
-   "area_ha": 3.35
+   "area_ha": 3.35,
+   "age": 43,
+   "page": 5
   },
   {
    "area_no": "19-1",
@@ -198,8 +225,9 @@
     "イ"
    ],
    "species": "スギ",
-   "age_fy2013": 44,
-   "area_ha": 2.36
+   "area_ha": 2.36,
+   "age": 44,
+   "page": 5
   },
   {
    "area_no": "19-2",
@@ -208,8 +236,9 @@
     "イ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 44,
-   "area_ha": 0.58
+   "area_ha": 0.58,
+   "age": 44,
+   "page": 5
   },
   {
    "area_no": "21",
@@ -218,8 +247,9 @@
     "カ"
    ],
    "species": "スギ",
-   "age_fy2013": 53,
-   "area_ha": 1.69
+   "area_ha": 1.69,
+   "age": 53,
+   "page": 6
   },
   {
    "area_no": "22",
@@ -228,8 +258,9 @@
     "ヨ"
    ],
    "species": "スギ",
-   "age_fy2013": 54,
-   "area_ha": 1.5
+   "area_ha": 1.5,
+   "age": 54,
+   "page": 6
   },
   {
    "area_no": "31",
@@ -238,8 +269,9 @@
     "ホ"
    ],
    "species": "スギ",
-   "age_fy2013": 60,
-   "area_ha": 2.86
+   "area_ha": 2.86,
+   "age": 60,
+   "page": 6
   },
   {
    "area_no": "32",
@@ -248,8 +280,9 @@
     "ト"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 51,
-   "area_ha": 0.79
+   "area_ha": 0.79,
+   "age": 51,
+   "page": 6
   },
   {
    "area_no": "33",
@@ -258,8 +291,9 @@
     "ハ"
    ],
    "species": "スギ",
-   "age_fy2013": 43,
-   "area_ha": 1.13
+   "area_ha": 1.13,
+   "age": 43,
+   "page": 6
   },
   {
    "area_no": "34",
@@ -268,8 +302,9 @@
     "ニ"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 43,
-   "area_ha": 4.56
+   "area_ha": 4.56,
+   "age": 43,
+   "page": 6
   },
   {
    "area_no": "35",
@@ -278,8 +313,9 @@
     "ホ"
    ],
    "species": "スギ",
-   "age_fy2013": 60,
-   "area_ha": 0.19
+   "area_ha": 0.19,
+   "age": 60,
+   "page": 6
   },
   {
    "area_no": "37",
@@ -288,8 +324,9 @@
     "ト"
    ],
    "species": "ヒノキ",
-   "age_fy2013": 51,
-   "area_ha": 3.87
+   "area_ha": 3.87,
+   "age": 51,
+   "page": 6
   }
  ]
 }

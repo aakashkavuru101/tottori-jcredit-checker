@@ -2,7 +2,7 @@
 
 A pre-review checker for Japanese forest carbon credit plans. It will read a J-Credit project plan (プロジェクト計画書), check it against methodology FO-001 (森林経営活動), and compare its forest claims with Tottori Prefecture's open forest data. Each finding will cite the rule, the plan page and the data it used.
 
-**Status: Step 1.** The command line checks net absorption, thinning, the crediting period and permanence for plans under FO-001 version 5.1. It has run on one real plan. The forest register comparison works as a separate script for one project. See [docs/step1.md](docs/step1.md) and [docs/feasibility.md](docs/feasibility.md).
+**Status: Step 2.** Two checks have each run on one real plan. The [rule check](docs/step1.md) covers net absorption, thinning, the crediting period and permanence under FO-001 version 5.1. The [forest check](docs/step2.md) compares claimed plots with the forest register and a LiDAR species map. Neither has a measured accuracy yet.
 
 A mismatch means "review this", never "the plan is wrong".
 
@@ -17,6 +17,12 @@ Check a plan. Add `--json` for the full findings.
 
 ```sh
 uv run python -m jcredit data/raw/jcredit/00482_65_1.pdf
+```
+
+Compare a plan's plots with the forest data:
+
+```sh
+uv run python -m jcredit.forest data/plans/00100_monitoring_areas.json
 ```
 
 Join the forest register to the plan map:
