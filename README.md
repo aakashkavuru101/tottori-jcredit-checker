@@ -1,21 +1,29 @@
 # Tottori J-Credit Checker
 
+[日本語](README.ja.md)
+
 Finds problems in a Japanese forest carbon credit (J-Credit, FO-001) application before the official validator does.
 
 **Who it is for:** forestry cooperatives, municipalities and consultants preparing an application. It reads the official Excel workbook (登録申請書類一式), checks every plot, and points to the cells to look at. Files stay on your computer.
 
 A finding means "check this", never "this is wrong".
 
-**Status: working prototype, command line only, English messages.** On the official filled-in example it raises no findings and its own absorption figures match the form for all eight years. It has not been tried on a real application in progress. See [docs/precheck.md](docs/precheck.md).
+**Status: working prototype with a local Japanese page.** On the official filled-in example it raises no findings and its own absorption figures match the form for all eight years. It has not been tried on a real application in progress. See [docs/precheck.md](docs/precheck.md).
 
 ## Use
 
 ```sh
 uv sync
-uv run python -m unittest discover -s tests
+uv run python -m unittest discover -s tests -t .
 ```
 
-Check an application workbook. Save it in Excel first so its calculated cells are stored. The register option works for Tottori only.
+Open the Japanese page. It listens on this computer only and keeps files in memory.
+
+```sh
+uv run python -m jcredit.web --register data/raw/tottori/r6shinrinbo_tottori.csv
+```
+
+Or check an application workbook on the command line. Save it in Excel first so its calculated cells are stored. The register option works for Tottori only.
 
 ```sh
 uv run python -m jcredit.precheck application.xlsx --register data/raw/tottori/r6shinrinbo_tottori.csv

@@ -26,6 +26,15 @@ Rules come from FO-001 version 6.6 and the forest rulebook version 3.12.
 - **Tests:** ten single entry errors, plus grouping, duplicate, overwritten calculation and register errors, each caught by the expected check. These were written to match the checks.
 - **Validators' issues:** 30 of the 44 issues in `eval/taxonomy.json` fall in topics with a related check here, up from 3 for the published-plan check. A related check does not mean the actual error would have been caught: the reports do not give enough detail to test that.
 
+## Japanese page
+
+`python -m jcredit.web` opens a page where the user drops in the workbook. It shows the same findings in Japanese with the cells and the source document.
+
+- The server listens on 127.0.0.1, refuses other host names and other sites, limits files to 60 MB, writes nothing to disk and logs no file names.
+- Tried in Chrome on a filled current form and an unrelated Excel file. A 28-plot workbook took about 1.7 seconds.
+- The Japanese wording has not been reviewed by a native speaker or a forestry practitioner.
+- It still needs `uv` and a terminal to start. A double-click version does not exist yet.
+
 ## Limits
 
 - Not tried on a real application in progress. That is the most useful next test.

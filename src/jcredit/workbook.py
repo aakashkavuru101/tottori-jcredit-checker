@@ -9,6 +9,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
+from typing import BinaryIO
 
 import openpyxl
 
@@ -152,7 +153,7 @@ def as_date(value) -> date | None:
     return value.date() if isinstance(value, datetime) else None
 
 
-def load(path: Path) -> Workbook:
+def load(path: Path | BinaryIO) -> Workbook:
     book = openpyxl.load_workbook(path, data_only=True, read_only=True)
     try:
         sheet = find_sheet(book, "【吸収量（育成林", "情報記入シート")
