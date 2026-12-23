@@ -1,0 +1,23 @@
+# Read from the methodology PDF on 2026-12-24. Pages are PDF pages.
+methodology = "FO-001"
+version = "6.6"
+source_url = "https://japancredit.go.jp/pdf/methodology/FO-001_v6.6.pdf"
+source_sha256 = "20454ec8c40c01e690479e69eecba3ad6761aee443028800fff6309c05c10166"
+first_treatment_year = 1990
+treatments = ["造林", "植栽", "保育", "間伐"]
+
+[crediting_period]
+fixed_years = 8
+flexible_from_years = 9
+flexible_to_years = 16
+permanence_years = 10
+
+[clauses]
+condition_2 = "1. 適用条件 条件2 (p.2)"
+condition_3 = "1. 適用条件 条件3 (p.2)"
+project_area = "用語の定義 プロジェクト実施地 (p.1)"
+period = "7. 付記 2) 認証対象期間 (p.21)"
+form = "登録申請書類一式 情報記入シートの記入欄"
+plots = "モニタリング・算定規程 Ver.3.12 2.7.1 (p.18-19)"
+coefficients = "モニタリング・算定規程 Ver.3.12 別表２ (p.37-38)"
+measured_area = "モニタリング・算定規程 Ver.3.12 2.3 面積のモニタリング"

@@ -1,10 +1,12 @@
 # Tottori J-Credit Checker
 
-A pre-review checker for Japanese forest carbon credit plans. It will read a J-Credit project plan (プロジェクト計画書), check it against methodology FO-001 (森林経営活動), and compare its forest claims with Tottori Prefecture's open forest data. Each finding will cite the rule, the plan page and the data it used.
+Finds problems in a Japanese forest carbon credit (J-Credit, FO-001) application before the official validator does.
 
-**Status: Step 3.** The [rule check](docs/step1.md) reads plans under FO-001 version 5.1 and has run on 17 real plans. The [forest check](docs/step2.md) has run on one. The [evaluation](docs/step3.md) shows the rule check catches the planted errors it was built for, and that most problems validators record cannot be seen in a published plan.
+**Who it is for:** forestry cooperatives, municipalities and consultants preparing an application. It reads the official Excel workbook (登録申請書類一式), checks every plot, and points to the cells to look at. Files stay on your computer.
 
-A mismatch means "review this", never "the plan is wrong".
+A finding means "check this", never "this is wrong".
+
+**Status: working prototype, command line only, English messages.** On the official filled-in example it raises no findings and its own absorption figures match the form for all eight years. It has not been tried on a real application in progress. See [docs/precheck.md](docs/precheck.md).
 
 ## Use
 
@@ -13,7 +15,13 @@ uv sync
 uv run python -m unittest discover -s tests
 ```
 
-Check a plan. Add `--json` for the full findings.
+Check an application workbook. Save it in Excel first so its calculated cells are stored. The register option works for Tottori only.
+
+```sh
+uv run python -m jcredit.precheck application.xlsx --register data/raw/tottori/r6shinrinbo_tottori.csv
+```
+
+Check a published plan PDF. Add `--json` for the full findings.
 
 ```sh
 uv run python -m jcredit data/raw/jcredit/00482_65_1.pdf
