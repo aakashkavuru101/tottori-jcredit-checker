@@ -1,0 +1,11 @@
+# Read from the methodology PDF on 2026-12-24. Pages are PDF pages.
+# Only the clauses used by the forest comparison are recorded so far.
+methodology = "FO-001"
+version = "2.1"
+source_url = "https://japancredit.go.jp/pdf/methodology/FO-001_v2.1.pdf"
+source_sha256 = "5bcf9fcded41c2a67248cf2deeea443044798503b59a380a448464188064bf53"
+
+[clauses]
+area = "3. a) 式3 AreaForest,i 実測した面積 (p.3)"
+stratum = "3. a) 式3 階層i 樹種、地位等 (p.4)"
+growth = "3. a) 式3 ΔTrunkSC,i 年間幹材積成長量 (p.3)"

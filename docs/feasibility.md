@@ -25,7 +25,7 @@ Updated 2026-12-24. **Gate passed; see the decision below.** All 13 documents we
 
 Prefecture-owned plots in Hino compartments 47 to 54 total **409.86 ha** in the register, exactly the area stated by No. 100 and No. 329.
 
-The annex names plots as in `734N1(1)ト`. The first part is the register's 地番. The letter's place in イロハ order is the 枝番, so ト is 7. Reproduce with `scripts/compare_project_100.py` and `scripts/lidar_project_100.py`.
+The annex names plots as in `734N1(1)ト`. The first part is the register's 地番. The letter's place in イロハ order is the 枝番, so ト is 7. This was a one-off feasibility test. The maintained check is described in [step2.md](step2.md).
 
 | Check on 28 areas | Result |
 |---|---:|
