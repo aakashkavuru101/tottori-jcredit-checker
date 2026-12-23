@@ -1,0 +1,12 @@
+/data/raw/
+/data/work/
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.pdf
+*.csv
+*.zip
+*.shp
+*.gpkg
+.DS_Store

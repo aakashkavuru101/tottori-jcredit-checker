@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools==81.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tottori-jcredit-checker"
+version = "0.1.0.dev0"
+description = "Pre-review checks for J-Credit FO-001 forest project plans, using Tottori open forest data."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["geopandas>=1.1.1", "pandas>=2.2", "pyogrio>=0.11.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

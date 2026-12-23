@@ -1,0 +1,295 @@
+{
+ "project": 100,
+ "source": "https://japancredit.go.jp/pdf/jcrd/00100_2.pdf",
+ "pages": [
+  5,
+  6
+ ],
+ "method": "read by eye from page images; areas sum to the plan's 76.86 ha",
+ "areas": [
+  {
+   "area_no": "1",
+   "lot": "830N1(7)",
+   "letters": [
+    "イ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 45,
+   "area_ha": 3.81
+  },
+  {
+   "area_no": "2",
+   "lot": "830N1(6)",
+   "letters": [
+    "ニ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 51,
+   "area_ha": 3.71
+  },
+  {
+   "area_no": "3",
+   "lot": "734N1(1)",
+   "letters": [
+    "ト"
+   ],
+   "species": "スギ",
+   "age_fy2013": 45,
+   "area_ha": 3.58
+  },
+  {
+   "area_no": "4",
+   "lot": "734N1(1)",
+   "letters": [
+    "チ",
+    "ヌ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 44,
+   "area_ha": 9.83
+  },
+  {
+   "area_no": "5",
+   "lot": "734N1(2)",
+   "letters": [
+    "ロ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 44,
+   "area_ha": 5.6
+  },
+  {
+   "area_no": "6",
+   "lot": "734N1(1)",
+   "letters": [
+    "ヘ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 52,
+   "area_ha": 0.39
+  },
+  {
+   "area_no": "7",
+   "lot": "734N1(2)",
+   "letters": [
+    "ヘ",
+    "チ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 44,
+   "area_ha": 5.93
+  },
+  {
+   "area_no": "8",
+   "lot": "734N1(2)",
+   "letters": [
+    "ホ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 43,
+   "area_ha": 1.77
+  },
+  {
+   "area_no": "9",
+   "lot": "831N1",
+   "letters": [
+    "ニ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 65,
+   "area_ha": 0.52
+  },
+  {
+   "area_no": "10",
+   "lot": "831N1",
+   "letters": [
+    "イ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 57,
+   "area_ha": 3.11
+  },
+  {
+   "area_no": "11",
+   "lot": "830N1(9)",
+   "letters": [
+    "ソ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 55,
+   "area_ha": 4.63
+  },
+  {
+   "area_no": "12",
+   "lot": "830N1(9)",
+   "letters": [
+    "ム"
+   ],
+   "species": "スギ",
+   "age_fy2013": 54,
+   "area_ha": 0.36
+  },
+  {
+   "area_no": "13",
+   "lot": "831N1",
+   "letters": [
+    "ヌ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 50,
+   "area_ha": 3.5
+  },
+  {
+   "area_no": "14",
+   "lot": "831N1",
+   "letters": [
+    "ル"
+   ],
+   "species": "スギ",
+   "age_fy2013": 50,
+   "area_ha": 1.62
+  },
+  {
+   "area_no": "15",
+   "lot": "831N1",
+   "letters": [
+    "ロ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 49,
+   "area_ha": 3.19
+  },
+  {
+   "area_no": "16",
+   "lot": "830N1(9)",
+   "letters": [
+    "ル"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 27,
+   "area_ha": 0.66
+  },
+  {
+   "area_no": "17",
+   "lot": "830N1(9)",
+   "letters": [
+    "ト",
+    "チ"
+   ],
+   "species": "スギ/ヒノキ",
+   "age_fy2013": 27,
+   "area_ha": 1.77
+  },
+  {
+   "area_no": "18",
+   "lot": "830N1(9)",
+   "letters": [
+    "レ",
+    "ツ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 43,
+   "area_ha": 3.35
+  },
+  {
+   "area_no": "19-1",
+   "lot": "734N1(2)",
+   "letters": [
+    "イ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 44,
+   "area_ha": 2.36
+  },
+  {
+   "area_no": "19-2",
+   "lot": "734N1(2)",
+   "letters": [
+    "イ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 44,
+   "area_ha": 0.58
+  },
+  {
+   "area_no": "21",
+   "lot": "830N1(9)",
+   "letters": [
+    "カ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 53,
+   "area_ha": 1.69
+  },
+  {
+   "area_no": "22",
+   "lot": "830N1(9)",
+   "letters": [
+    "ヨ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 54,
+   "area_ha": 1.5
+  },
+  {
+   "area_no": "31",
+   "lot": "831N1",
+   "letters": [
+    "ホ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 60,
+   "area_ha": 2.86
+  },
+  {
+   "area_no": "32",
+   "lot": "831N1",
+   "letters": [
+    "ト"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 51,
+   "area_ha": 0.79
+  },
+  {
+   "area_no": "33",
+   "lot": "734N1(1)",
+   "letters": [
+    "ハ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 43,
+   "area_ha": 1.13
+  },
+  {
+   "area_no": "34",
+   "lot": "734N1(1)",
+   "letters": [
+    "ニ"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 43,
+   "area_ha": 4.56
+  },
+  {
+   "area_no": "35",
+   "lot": "831N1",
+   "letters": [
+    "ホ"
+   ],
+   "species": "スギ",
+   "age_fy2013": 60,
+   "area_ha": 0.19
+  },
+  {
+   "area_no": "37",
+   "lot": "831N1",
+   "letters": [
+    "ト"
+   ],
+   "species": "ヒノキ",
+   "age_fy2013": 51,
+   "area_ha": 3.87
+  }
+ ]
+}
