@@ -1,0 +1,652 @@
+{
+ "split": "test",
+ "projects": [
+  480,
+  518,
+  553,
+  562,
+  567,
+  576,
+  588,
+  616
+ ],
+ "planted": {
+  "caught": 63,
+  "already flagged": 1
+ },
+ "by_error": {
+  "one year's net figure wrong": {
+   "caught": 8
+  },
+  "stated total wrong": {
+   "caught": 8
+  },
+  "gross differs between tables": {
+   "caught": 8
+  },
+  "period ends mid-year": {
+   "caught": 8
+  },
+  "compensation duty not stated": {
+   "caught": 8
+  },
+  "continuation not stated": {
+   "caught": 8
+  },
+  "thinning not stated": {
+   "caught": 8
+  },
+  "agreement ends a year early": {
+   "caught": 5,
+   "already flagged": 1
+  },
+  "harvest emissions left out of the summary": {
+   "caught": 2
+  }
+ },
+ "clean_checks": {
+  "ok": 61,
+  "not_enough_information": 10,
+  "review": 1
+ },
+ "validator_issue_coverage": {
+  "forest_check": 11,
+  "none": 30,
+  "rule_check": 3
+ },
+ "plans": [
+  {
+   "project": 480,
+   "seconds": 0.56,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "not_enough_information"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "project": 518,
+   "seconds": 0.51,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "ok"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    },
+    {
+     "error": "agreement ends a year early",
+     "outcome": "caught",
+     "flagged": [
+      "C5-AGREEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "project": 553,
+   "seconds": 0.57,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "ok"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    },
+    {
+     "error": "agreement ends a year early",
+     "outcome": "caught",
+     "flagged": [
+      "C5-AGREEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "project": 562,
+   "seconds": 0.57,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "not_enough_information"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "project": 567,
+   "seconds": 0.62,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "ok"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    },
+    {
+     "error": "agreement ends a year early",
+     "outcome": "caught",
+     "flagged": [
+      "C5-AGREEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "project": 576,
+   "seconds": 0.72,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "ok"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    },
+    {
+     "error": "agreement ends a year early",
+     "outcome": "caught",
+     "flagged": [
+      "C5-AGREEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "project": 588,
+   "seconds": 0.65,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "review"
+   },
+   "clean_reviews": [
+    "The permanence agreement ends 2042-03-31; duties run to 2043-03-31."
+   ],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    },
+    {
+     "error": "harvest emissions left out of the summary",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM",
+      "C2-EMISSIONS"
+     ]
+    },
+    {
+     "error": "agreement ends a year early",
+     "outcome": "already flagged"
+    }
+   ]
+  },
+  {
+   "project": 616,
+   "seconds": 0.54,
+   "clean": {
+    "C2": "ok",
+    "C2-SUM": "ok",
+    "C2-GROSS": "ok",
+    "C2-EMISSIONS": "ok",
+    "C2-HARVEST": "not_enough_information",
+    "C3": "ok",
+    "C5": "ok",
+    "C5-DUTY": "ok",
+    "C5-AGREEMENT": "ok"
+   },
+   "clean_reviews": [],
+   "planted": [
+    {
+     "error": "one year's net figure wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "stated total wrong",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM"
+     ]
+    },
+    {
+     "error": "gross differs between tables",
+     "outcome": "caught",
+     "flagged": [
+      "C2-GROSS"
+     ]
+    },
+    {
+     "error": "period ends mid-year",
+     "outcome": "caught",
+     "flagged": [
+      "C5"
+     ]
+    },
+    {
+     "error": "compensation duty not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "continuation not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C5-DUTY"
+     ]
+    },
+    {
+     "error": "thinning not stated",
+     "outcome": "caught",
+     "flagged": [
+      "C3"
+     ]
+    },
+    {
+     "error": "harvest emissions left out of the summary",
+     "outcome": "caught",
+     "flagged": [
+      "C2-SUM",
+      "C2-EMISSIONS"
+     ]
+    },
+    {
+     "error": "agreement ends a year early",
+     "outcome": "caught",
+     "flagged": [
+      "C5-AGREEMENT"
+     ]
+    }
+   ]
+  }
+ ]
+}

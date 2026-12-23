@@ -2,7 +2,7 @@
 
 A pre-review checker for Japanese forest carbon credit plans. It will read a J-Credit project plan (プロジェクト計画書), check it against methodology FO-001 (森林経営活動), and compare its forest claims with Tottori Prefecture's open forest data. Each finding will cite the rule, the plan page and the data it used.
 
-**Status: Step 2.** Two checks have each run on one real plan. The [rule check](docs/step1.md) covers net absorption, thinning, the crediting period and permanence under FO-001 version 5.1. The [forest check](docs/step2.md) compares claimed plots with the forest register and a LiDAR species map. Neither has a measured accuracy yet.
+**Status: Step 3.** The [rule check](docs/step1.md) reads plans under FO-001 version 5.1 and has run on 17 real plans. The [forest check](docs/step2.md) has run on one. The [evaluation](docs/step3.md) shows the rule check catches the planted errors it was built for, and that most problems validators record cannot be seen in a published plan.
 
 A mismatch means "review this", never "the plan is wrong".
 

@@ -1,6 +1,6 @@
 # Step 1: rule checks on No. 482
 
-2026-12-24. Rules come from FO-001 version 5.1 and the forest monitoring rulebook version 3.10, read from the PDFs. No language model is used: this form's tables extract cleanly.
+2026-12-24. Rules come from FO-001 version 5.1 and the forest monitoring rulebook version 3.10, read from the PDFs. No language model is used: this form's tables extract cleanly. Step 3 later added two checks that compare the summary with the detail tables.
 
 | Check | Result | Basis |
 |---|---|---|

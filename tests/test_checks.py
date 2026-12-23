@@ -8,6 +8,7 @@ from jcredit.plan import Fact, Plan
 from jcredit.rules import load_rules
 
 RULES = load_rules("fo001_v5.1")
+CONDITIONS = "森林経営計画に基づく間伐が計画されている。森林経営計画を継続して作成する意思があり補填義務を負う。"
 
 
 def clean_plan() -> Plan:
@@ -17,13 +18,13 @@ def clean_plan() -> Plan:
         period=Fact((date(2025, 4, 1), date(2033, 3, 31)), 14, "period"),
         agreement_end=Fact(date(2043, 3, 31), 8, "agreement"),
         stated_net_total=Fact(719.0, 15, "total"),
-        conditions={3: Fact("間伐が計画されている", 8, "c3"),
-                    5: Fact("継続して作成する意思があり補填義務を了解", 8, "c5")},
+        conditions=[Fact(CONDITIONS, 8, "2.5")],
         schedule={"間伐": Fact({2025: 5.0}, 6, "thin"), "皆伐": Fact({2026: 1.0}, 6, "cut")},
-        yearly={y: {"baseline": 0.0, "gross": 100.9, "emissions": 0.0, "net": 100.0} for y in years},
-        yearly_pages=dict.fromkeys(("baseline", "gross", "emissions", "net"), 14),
+        yearly={y: {"baseline": 0.0, "gross": 100.9, "emissions": 0.0, "net": 100.0,
+                    "gross_detail": 100.9, "emissions_detail": 0.0} for y in years},
+        yearly_pages=dict.fromkeys(("baseline", "gross", "emissions", "net", "gross_detail", "emissions_detail"), 14),
     )
-    plan.yearly[2026].update(emissions=81.7, net=19.0)
+    plan.yearly[2026].update(emissions=81.7, emissions_detail=81.7, net=19.0)
     return plan
 
 
@@ -43,7 +44,9 @@ class ChecksTest(unittest.TestCase):
             "C2-SUM": edit(stated_net_total=Fact(720.0, 15, "total")),
             "C2-HARVEST": lambda p: p.schedule["皆伐"].value.update({2030: 2.0}),
             "C3": lambda p: p.schedule["間伐"].value.update({2025: 0.0, 2024: 5.0}),
-            "C5-DUTY": lambda p: p.conditions.update({5: Fact("継続して作成する意思がある", 8, "c5")}),
+            "C2-GROSS": lambda p: p.yearly[2028].update(gross_detail=150.0),
+            "C2-EMISSIONS": lambda p: p.yearly[2026].update(emissions_detail=8.17),
+            "C5-DUTY": edit(conditions=[Fact(CONDITIONS.replace("補填義務", ""), 8, "2.5")]),
             "C5-AGREEMENT": edit(agreement_end=Fact(date(2042, 3, 31), 8, "agreement")),
         }
         for check, inject in cases.items():
@@ -52,10 +55,15 @@ class ChecksTest(unittest.TestCase):
                 inject(plan)
                 self.assertEqual([k for k, v in results(plan).items() if v != "ok"], [check])
 
+    def test_unplanned_thinning_is_not_read_as_planned(self):
+        plan = clean_plan()
+        plan.conditions = [Fact(CONDITIONS.replace("計画されている", "計画されていない"), 8, "2.5")]
+        self.assertEqual(results(plan)["C3"], "review")
+
     def test_negative_net_absorption_needs_review(self):
         plan = clean_plan()
         for row in plan.yearly.values():
-            row.update(gross=10.0, emissions=20.0, net=-10.0)
+            row.update(gross=10.0, gross_detail=10.0, emissions=20.0, emissions_detail=20.0, net=-10.0)
         plan.stated_net_total = Fact(-80.0, 15, "total")
         self.assertEqual(results(plan)["C2"], "review")
 

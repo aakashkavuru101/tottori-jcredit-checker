@@ -1,6 +1,7 @@
 """Extract a J-Credit forest project plan (standard form) with page references."""
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -8,11 +9,14 @@ from pathlib import Path
 import pdfplumber
 
 YEAR_ROW = re.compile(r"^(\d{4})年度$")
-DATE = re.compile(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日")
-# Yearly tables are told apart by width. The form merges above and below ground in 6.3.
-YEARLY = {5: ("baseline", "gross", "emissions", "net"),
-          7: ("growth", None, "replant_above", "replant_below", "wood_products", "gross_detail"),
-          4: ("emissions_above", "emissions_below", "emissions_detail")}
+DATE = re.compile(r"(令和)?\s*(\d{1,4})\s*[年/]\s*(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?")
+SUMMARY = ("baseline", "gross", "emissions", "net")
+
+
+@dataclass
+class Page:
+    text: str
+    tables: list
 
 
 @dataclass
@@ -28,25 +32,41 @@ class Plan:
     period: Fact | None = None
     agreement_end: Fact | None = None
     stated_net_total: Fact | None = None
-    conditions: dict[int, Fact] = field(default_factory=dict)
+    conditions: list[Fact] = field(default_factory=list)
     schedule: dict[str, Fact] = field(default_factory=dict)
     yearly: dict[int, dict[str, float]] = field(default_factory=dict)
     yearly_pages: dict[str, int] = field(default_factory=dict)
 
 
-def number(text: str | None) -> float | None:
-    text = (text or "").replace(",", "").strip()
+def clean(text: str | None) -> str:
+    return unicodedata.normalize("NFKC", text or "")
+
+
+def number(text: str) -> float | None:
+    text = text.replace(",", "").strip()
     return float(text) if re.fullmatch(r"-?\d+(\.\d+)?", text) else None
 
 
 def dates(text: str) -> list[date]:
-    return [date(*map(int, match)) for match in DATE.findall(text)]
+    found = []
+    for era, year, month, day in DATE.findall(text):
+        year = int(year) + (2018 if era else 0)
+        if year >= 1900 and 1 <= int(month) <= 12 and 1 <= int(day) <= 31:
+            found.append(date(year, int(month), int(day)))
+    return found
+
+
+def read_pages(path: Path) -> list[Page]:
+    with pdfplumber.open(path) as pdf:
+        return [Page(clean(sheet.extract_text()),
+                     [[[clean(cell).replace("\n", "") for cell in row] for row in table]
+                      for table in sheet.extract_tables()]) for sheet in pdf.pages]
 
 
 def read_schedule(table: list, page: int, plan: Plan) -> None:
     header = next((row for row in table if row[0] == "施業種"), None)
     if header is None or not all(re.fullmatch(r"\d{4}", cell) for cell in header[2:] if cell):
-        return  # older forms use another layout; leave the schedule missing
+        return  # many plans use their own layout; leave the schedule missing
     years = [int(cell) for cell in header[2:] if cell]
     work = None
     for row in table[table.index(header) + 1:]:
@@ -56,53 +76,72 @@ def read_schedule(table: list, page: int, plan: Plan) -> None:
             plan.schedule[work] = Fact(areas, page, f"{work} 小計 " + " ".join(row[2:]))
 
 
-def read_yearly(table: list, page: int, plan: Plan) -> None:
+def yearly_columns(header: list[str]) -> dict[int, str]:
+    """Name the columns of a yearly table from its headings, not its width."""
+    if "ベースライン" in header[1]:
+        return dict(enumerate(SUMMARY, 1)) if len(header) == 5 else {}
+    # Continuation pages can lose a merged column, so take the total from the end.
+    if "排出量" in header[-1]:
+        return {-1: "emissions_detail"}
+    if "総吸収量" in header[-1]:
+        return {-1: "gross_detail"}
+    return {}
+
+
+def read_yearly(table: list, page: int, columns: dict[int, str], plan: Plan) -> dict[int, str]:
+    """Read one table. A table without a heading continues the previous one."""
     for row in table:
-        label = (row[0] or "").strip()
-        match, names = YEAR_ROW.match(label), YEARLY.get(len(row))
-        if match and names:
-            for name, cell in zip(names, row[1:]):
-                if name and number(cell) is not None:
-                    plan.yearly.setdefault(int(match[1]), {})[name] = number(cell)
+        label = row[0].strip()
+        if label == "年度":
+            columns = yearly_columns(row)
+            continue
+        match = YEAR_ROW.match(label)
+        if match or label == "合計":
+            for index, name in columns.items():
+                value = number(row[index]) if index < len(row) else None
+                if value is None:
+                    continue
+                if match:
+                    plan.yearly.setdefault(int(match[1]), {})[name] = value
                     plan.yearly_pages.setdefault(name, page)
-        elif label == "合計" and len(row) == 5 and number(row[-1]) is not None:
-            plan.stated_net_total = Fact(number(row[-1]), page, f"合計 {row[-1]}")
+                elif name == "net":
+                    plan.stated_net_total = Fact(value, page, f"合計 {row[index]}")
+    return columns
 
 
-def extract(path: Path) -> Plan:
-    plan = Plan()
-    with pdfplumber.open(path) as pdf:
-        for index, sheet in enumerate(pdf.pages, 1):
-            text = sheet.extract_text() or ""
-            if plan.methodology is None and (m := re.search(r"FO-001\s*Ver\.\s*(\d+\.\d+)", text)):
-                plan.methodology = Fact(m[1], index, m[0])
-            for table in sheet.extract_tables():
-                read_schedule(table, index, plan)
-                read_yearly(table, index, plan)
-                for row in table:
-                    cells = [(cell or "").replace("\n", "") for cell in row]
-                    line = " ".join(cell for cell in cells if cell)
-                    if plan.period is None and line.startswith("認証対象期間") and len(dates(line)) == 2:
-                        plan.period = Fact(tuple(dates(line)), index, line)
-                    if "覚書の有効期間" in line and dates(line):
-                        plan.agreement_end = Fact(dates(line)[-1], index, line)
-            if "2.5 方法論への適用条件" in text:
-                read_conditions(sheet, index, plan)
+def read_conditions(pages: list[Page], plan: Plan) -> None:
+    """Keep section 2.5 as text per page. Labels sit beside the wrong lines too often to split it."""
+    inside = False
+    for index, page in enumerate(pages, 1):
+        text = page.text
+        if not inside:
+            start = re.search(r"2\.5\s*方法論への適用条件", text)
+            if not start:
+                continue
+            inside, text = True, text[start.start():]
+        end = re.search(r"2\.6\s*モニタリング", text)
+        plan.conditions.append(Fact("".join(text[:end.start() if end else None].split()), index, "2.5 方法論への適用条件"))
+        if end:
+            return
+
+
+def parse(pages: list[Page]) -> Plan:
+    plan, columns = Plan(), {}
+    for index, page in enumerate(pages, 1):
+        if plan.methodology is None and (m := re.search(r"FO-001\s*Ver\.?\s*(\d+\.\d+)", page.text, re.I)):
+            plan.methodology = Fact(m[1], index, m[0])
+        for table in page.tables:
+            read_schedule(table, index, plan)
+            columns = read_yearly(table, index, columns, plan)
+            for row in table:
+                line = " ".join(cell for cell in row if cell)
+                if plan.period is None and line.startswith("認証対象期間") and len(dates(line)) == 2:
+                    plan.period = Fact(tuple(dates(line)), index, line)
+                if "覚書の有効期間" in line and dates(line):
+                    plan.agreement_end = Fact(dates(line)[-1], index, line)
+    read_conditions(pages, plan)
     return plan
 
 
-def read_conditions(sheet, page: int, plan: Plan) -> None:
-    """Condition labels sit beside their text, sometimes on a later table row."""
-    pending = ""
-    for table in sheet.extract_tables():
-        for row in table:
-            cells = [(cell or "").replace("\n", "") for cell in row]
-            line = "".join(cells)
-            match = re.search(r"条件\s*([１-６1-6])(?!に)", cells[0])
-            if match:
-                known = int(match[1])
-                body = "".join(cells[1:])
-                plan.conditions[known] = Fact(pending + body, page, (pending + body)[:80])
-                pending = ""
-            else:
-                pending = line if not cells[0] else ""
+def extract(path: Path) -> Plan:
+    return parse(read_pages(path))
