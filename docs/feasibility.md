@@ -89,4 +89,4 @@ Candidates for review, not errors. No methodology text has been checked yet.
 
 2026-12-24, owner: use No. 100 for the plot-level forest check and No. 482 for the rule checks. Step 1 can start.
 
-Still open: the FO-001 PDFs for versions 2.1, 2.4, 3.2 and 5.1, Tottori's yield table, and the 20 m mesh columns.
+Still open: Tottori's yield table and the 20 m mesh columns. The FO-001 PDFs for versions 2.1, 2.4, 3.2 and 5.1 have been downloaded. Step 1 results are in [step1.md](step1.md).

@@ -30,4 +30,16 @@ Links were read from the registry page. Each file is at `https://japancredit.go.
 | `00100_3.pdf` | No. 100 validation report | `e42749988c73d8a21cfd6cbb025e1ed35955fac05b021614e87320deb0e959e9` |
 | `00100_4.pdf` | No. 100 change notice | `10a1f023ebcb5d96c0361ff42938d9bf66d2798dc1fd228ad82cdc8a41fc8d9c` |
 
+## Rules
+
+Older versions are linked from the site's [methodology](https://japancredit.go.jp/about/methodology/old.html) and [rulebook](https://japancredit.go.jp/about/rule/old.html) archives.
+
+| File | SHA-256 |
+|---|---|
+| `rules/FO-001_v5.1.pdf` | `56ba5cd3fa3c57b5ae34e49629ba00f4c21fbbbc67f3aad7f9da936facb04a74` |
+| `rules/FO-001_v3.2.pdf` | `f07b5cedb76815a42ca20f8a004b877ba2b4a97f63b6d9f96ff319bacc67dbc0` |
+| `rules/FO-001_v2.4.pdf` | `258339f0afefee5a0ce56f6235995ff348aa40281cccf66a92a8b07dc6af9443` |
+| `rules/FO-001_v2.1.pdf` | `5bcf9fcded41c2a67248cf2deeea443044798503b59a380a448464188064bf53` |
+| `rules/05_monitoring_shinrin_v3.10.pdf` | `14ba5ef4c4a1c70aa29e35c144bb29b228f8c8a7cd7bf2aa2208f13dea91462d` |
+
 `data/plans/00100_monitoring_areas.json` was transcribed from `00100_2.pdf`, pages 5 and 6.
