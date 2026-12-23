@@ -1,0 +1,45 @@
+# 別表２ (PDF p.37-38), area factor (p.10), plots per species (p.18), rounding (p.35).
+# Generic "other" species depend on the prefecture and are left out. Read on 2026-12-24.
+version = "3.12"
+source_url = "https://japancredit.go.jp/about/rule/data/05_monitoring_shinrin_v3.12.pdf"
+source_sha256 = "3ad9cb5efb90fab086672a6ca259412e3ed6b77b360116a3e6e02f8e7ae696eb"
+area_factor = 0.9
+bef_young_max_age = 20
+hectares_per_plot = 30
+plot_minimum_ha = 1
+
+[species]
+"スギ" = { bef_young = 1.57, bef_old = 1.23, r = 0.25, d = 0.314, cf = 0.51 }
+"ヒノキ" = { bef_young = 1.55, bef_old = 1.24, r = 0.26, d = 0.407, cf = 0.51 }
+"サワラ" = { bef_young = 1.55, bef_old = 1.24, r = 0.26, d = 0.287, cf = 0.51 }
+"アカマツ" = { bef_young = 1.63, bef_old = 1.23, r = 0.26, d = 0.451, cf = 0.51 }
+"クロマツ" = { bef_young = 1.39, bef_old = 1.36, r = 0.34, d = 0.464, cf = 0.51 }
+"ヒバ" = { bef_young = 2.38, bef_old = 1.41, r = 0.20, d = 0.412, cf = 0.51 }
+"カラマツ" = { bef_young = 1.50, bef_old = 1.15, r = 0.29, d = 0.404, cf = 0.51 }
+"モミ" = { bef_young = 1.40, bef_old = 1.40, r = 0.40, d = 0.423, cf = 0.51 }
+"トドマツ" = { bef_young = 1.88, bef_old = 1.38, r = 0.21, d = 0.318, cf = 0.51 }
+"ツガ" = { bef_young = 1.40, bef_old = 1.40, r = 0.40, d = 0.464, cf = 0.51 }
+"エゾマツ" = { bef_young = 2.18, bef_old = 1.48, r = 0.23, d = 0.357, cf = 0.51 }
+"アカエゾマツ" = { bef_young = 2.17, bef_old = 1.67, r = 0.21, d = 0.362, cf = 0.51 }
+"マキ" = { bef_young = 1.39, bef_old = 1.23, r = 0.20, d = 0.455, cf = 0.51 }
+"イチイ" = { bef_young = 1.39, bef_old = 1.23, r = 0.20, d = 0.454, cf = 0.51 }
+"イチョウ" = { bef_young = 1.50, bef_old = 1.15, r = 0.20, d = 0.450, cf = 0.51 }
+"外来針葉樹" = { bef_young = 1.41, bef_old = 1.41, r = 0.17, d = 0.320, cf = 0.51 }
+"ブナ" = { bef_young = 1.58, bef_old = 1.32, r = 0.26, d = 0.573, cf = 0.48 }
+"カシ" = { bef_young = 1.52, bef_old = 1.33, r = 0.26, d = 0.646, cf = 0.48 }
+"クリ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.419, cf = 0.48 }
+"クヌギ" = { bef_young = 1.36, bef_old = 1.32, r = 0.26, d = 0.668, cf = 0.48 }
+"ナラ" = { bef_young = 1.40, bef_old = 1.26, r = 0.26, d = 0.624, cf = 0.48 }
+"ドロノキ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.291, cf = 0.48 }
+"ハンノキ" = { bef_young = 1.33, bef_old = 1.25, r = 0.26, d = 0.454, cf = 0.48 }
+"ニレ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.494, cf = 0.48 }
+"ケヤキ" = { bef_young = 1.58, bef_old = 1.28, r = 0.26, d = 0.611, cf = 0.48 }
+"カツラ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.454, cf = 0.48 }
+"ホオノキ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.386, cf = 0.48 }
+"カエデ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.519, cf = 0.48 }
+"キハダ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.344, cf = 0.48 }
+"シナノキ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.369, cf = 0.48 }
+"センノキ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.398, cf = 0.48 }
+"キリ" = { bef_young = 1.33, bef_old = 1.18, r = 0.26, d = 0.234, cf = 0.48 }
+"外来広葉樹" = { bef_young = 1.41, bef_old = 1.41, r = 0.16, d = 0.660, cf = 0.48 }
+"カンバ" = { bef_young = 1.31, bef_old = 1.20, r = 0.26, d = 0.468, cf = 0.48 }

@@ -73,5 +73,12 @@ Older versions are linked from the site's [methodology](https://japancredit.go.j
 | `rules/FO-001_v2.4.pdf` | `258339f0afefee5a0ce56f6235995ff348aa40281cccf66a92a8b07dc6af9443` |
 | `rules/FO-001_v2.1.pdf` | `5bcf9fcded41c2a67248cf2deeea443044798503b59a380a448464188064bf53` |
 | `rules/05_monitoring_shinrin_v3.10.pdf` | `14ba5ef4c4a1c70aa29e35c144bb29b228f8c8a7cd7bf2aa2208f13dea91462d` |
+| `rules/FO-001_v6.6.pdf` | `20454ec8c40c01e690479e69eecba3ad6761aee443028800fff6309c05c10166` |
+| `rules/05_monitoring_shinrin_v3.12.pdf` | `3ad9cb5efb90fab086672a6ca259412e3ed6b77b360116a3e6e02f8e7ae696eb` |
+| `forms/keikaku_shinrin_FO-001_ver.1.4.0.xlsx` | `5efe80e9cbb54fac5dec56ae4baa32364eab94967a8974052c1c1bb6a206ed61` |
+| `forms/sakuseirei_keikaku_shinrin.xlsx` | `bc132f9a7d03782b77b5e7c13b29c7c36390a3a9f1f251b63e49bffa099ffba4` |
+| `forms/eizokusei_kakunin_oboegaki.pdf` | `e9111cbfbed5bdde0c8d2ac57b3a7725526769056c07db864a63a9e8e5047bbb` |
+
+The forms come from the [application documents page](https://japancredit.go.jp/application/document/). `sakuseirei` is the official filled-in example.
 
 `data/plans/00100_monitoring_areas.json` was transcribed from `00100_2.pdf`, pages 5 and 6.
