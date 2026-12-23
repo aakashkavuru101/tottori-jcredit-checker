@@ -1,6 +1,7 @@
 """FO-001 checks C2, C3 and C5. Code decides every numeric result."""
 
 import math
+import re
 from datetime import date, timedelta
 
 from jcredit.plan import Fact, Plan
@@ -74,6 +75,7 @@ def check_absorption(plan: Plan, rules: dict) -> list[dict]:
     out.append(finding("C2-SUM", "ok" if matches else "review",
                        f"Yearly net figures and the stated total {plan.stated_net_total.value:,.0f} {detail}.",
                        rules, "net_absorption", evidence))
+    out += check_detail_tables(plan, rules, years)
     harvest = plan.schedule.get("皆伐")
     if harvest is None:
         out.append(finding("C2-HARVEST", "not_enough_information", "No final harvest schedule was found.",
@@ -89,19 +91,47 @@ def check_absorption(plan: Plan, rules: dict) -> list[dict]:
     return out
 
 
+def check_detail_tables(plan: Plan, rules: dict, years: list[int]) -> list[dict]:
+    """Sections 6.3 and 6.4 repeat the totals used in 6.2."""
+    out = []
+    for name, detail in (("gross", "gross_detail"), ("emissions", "emissions_detail")):
+        check = f"C2-{name.upper()}"
+        if any(detail not in plan.yearly[year] for year in years):
+            out.append(finding(check, "not_enough_information", f"The detailed {name} table was not found.",
+                               rules, "net_absorption", []))
+            continue
+        wrong = [y for y in years if abs(plan.yearly[y][name] - plan.yearly[y][detail]) > 0.051]
+        out.append(finding(check, "review" if wrong else "ok",
+                           f"The {name} figures in the summary and detail tables "
+                           + (f"differ in {wrong}." if wrong else "match."), rules, "net_absorption",
+                           [yearly_fact(plan, name, years), yearly_fact(plan, detail, years)]))
+    return out
+
+
+def stated(plan: Plan, pattern: str) -> Fact | None:
+    """Return the place in section 2.5 that matches, with a short quote."""
+    for fact in plan.conditions:
+        if match := re.search(pattern, fact.value):
+            return Fact(match[0], fact.page, fact.value[max(0, match.start() - 20):match.end() + 20])
+    return None
+
+
 def check_thinning(plan: Plan, rules: dict) -> dict:
-    thinning, statement = plan.schedule.get("間伐"), plan.conditions.get(3)
-    if not (plan.period and thinning and statement):
-        return finding("C3", "not_enough_information", "No thinning schedule or condition 3 statement was found.",
-                       rules, "condition_3", [thinning, statement])
+    schedule = plan.schedule.get("間伐")
+    if not plan.conditions:
+        return finding("C3", "not_enough_information", "Section 2.5 was not found.", rules, "condition_3", [])
+    planned = stated(plan, r"間伐[^。]{0,25}計画され(?!てい?ない)")
+    if not planned:
+        return finding("C3", "review", "Section 2.5 does not state that thinning is planned.",
+                       rules, "condition_3", plan.conditions[:1])
+    if not schedule or not plan.period:
+        return finding("C3", "ok", "The plan states that thinning is planned. No yearly schedule was read.",
+                       rules, "condition_3", [planned])
     first, last = (fiscal_year(day) for day in plan.period.value)
-    area = sum(value for year, value in thinning.value.items() if first <= year <= last)
-    stated = "間伐" in statement.value and "計画され" in statement.value
-    return finding("C3", "ok" if area > 0 and stated else "review",
-                   f"{area:.2f} ha of thinning is scheduled in the crediting period"
-                   + (", and the plan states it is in the project area." if stated
-                      else ", but the plan does not state it is in the project area."),
-                   rules, "condition_3", [thinning, statement])
+    area = sum(value for year, value in schedule.value.items() if first <= year <= last)
+    return finding("C3", "ok" if area > 0 else "review",
+                   f"{area:.2f} ha of thinning is scheduled in the crediting period, and the plan states it.",
+                   rules, "condition_3", [schedule, planned])
 
 
 def check_period(plan: Plan, rules: dict) -> list[dict]:
@@ -113,17 +143,17 @@ def check_period(plan: Plan, rules: dict) -> list[dict]:
     out = [finding("C5", "ok" if valid else "review",
                    f"The crediting period {start} to {end} is {'an allowed' if valid else 'not an allowed'} length.",
                    rules, "period", [plan.period])]
-    statement = plan.conditions.get(5)
-    required = {"to continue the management plan": "継続して作成する意思", "to accept the compensation duty": "補填義務"}
-    if statement is None:
-        out.append(finding("C5-DUTY", "not_enough_information", "No condition 5 statement was found.",
+    required = {"to continue the management plan": r"森林経営計画を?継続して", "to accept the compensation duty": r"補填義務"}
+    if not plan.conditions:
+        out.append(finding("C5-DUTY", "not_enough_information", "Section 2.5 was not found.",
                            rules, "condition_5", []))
     else:
-        missing = [name for name, phrase in required.items() if phrase not in statement.value]
+        places = {name: stated(plan, pattern) for name, pattern in required.items()}
+        missing = [name for name, place in places.items() if place is None]
         out.append(finding("C5-DUTY", "review" if missing else "ok",
-                           f"The plan does not state an intention {' or '.join(missing)}." if missing else
+                           f"Section 2.5 does not state an intention {' or '.join(missing)}." if missing else
                            "The plan states both the continuation intention and the compensation duty.",
-                           rules, "condition_5", [statement]))
+                           rules, "condition_5", list(filter(None, places.values())) or plan.conditions[:1]))
     last_day = add_years(end, limits["permanence_years"])
     if plan.agreement_end is None:
         out.append(finding("C5-AGREEMENT", "not_enough_information",
