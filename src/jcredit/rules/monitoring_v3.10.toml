@@ -1,0 +1,13 @@
+# 別表２ (PDF p.37), area factor (p.10) and rounding (p.35). Read on 2026-12-24.
+version = "3.10"
+source_url = "https://japancredit.go.jp/about/rule/data/05_monitoring_shinrin_v3.10.pdf"
+source_sha256 = "14ba5ef4c4a1c70aa29e35c144bb29b228f8c8a7cd7bf2aa2208f13dea91462d"
+area_factor = 0.9
+bef_young_max_age = 20
+
+[species]
+"スギ" = { bef_young = 1.57, bef_old = 1.23, r = 0.25, d = 0.314, cf = 0.51 }
+"ヒノキ" = { bef_young = 1.55, bef_old = 1.24, r = 0.26, d = 0.407, cf = 0.51 }
+"アカマツ" = { bef_young = 1.63, bef_old = 1.23, r = 0.26, d = 0.451, cf = 0.51 }
+"クロマツ" = { bef_young = 1.39, bef_old = 1.36, r = 0.34, d = 0.464, cf = 0.51 }
+"カラマツ" = { bef_young = 1.50, bef_old = 1.15, r = 0.29, d = 0.404, cf = 0.51 }

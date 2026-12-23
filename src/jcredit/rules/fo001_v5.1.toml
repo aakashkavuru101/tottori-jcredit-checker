@@ -1,0 +1,20 @@
+# Read from the methodology PDF on 2026-12-24. Pages are PDF pages.
+methodology = "FO-001"
+version = "5.1"
+source_url = "https://japancredit.go.jp/pdf/methodology/FO-001_v5.1.pdf"
+source_sha256 = "56ba5cd3fa3c57b5ae34e49629ba00f4c21fbbbc67f3aad7f9da936facb04a74"
+
+[crediting_period]
+fixed_years = 8
+flexible_from_years = 9
+flexible_to_years = 16
+permanence_years = 10
+
+[clauses]
+condition_2 = "1. 適用条件 条件2 (p.2)"
+condition_3 = "1. 適用条件 条件3 (p.2)"
+condition_5 = "1. 適用条件 条件5 (p.2)"
+harvest_scope = "用語の定義 プロジェクト実施地 (p.1)"
+net_absorption = "2. 吸収量の算定 式1 (p.3)"
+period = "7. 付記 2) 認証対象期間 (p.22)"
+permanence_agreement = "7. 付記 4-1), 4-2)② (p.23-24)"
