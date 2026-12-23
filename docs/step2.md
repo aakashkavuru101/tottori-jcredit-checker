@@ -16,7 +16,7 @@
 | 5 | 5.60 ha cypress | LiDAR shows 1.32 ha of cypress |
 | 7 | 5.93 ha cypress | LiDAR shows 2.13 ha of cypress |
 | 19-2 | 0.58 ha cypress | The register lists only cedar. LiDAR does show some cypress there |
-| 4, 10, 13, 14, 18 | 1.62 to 9.83 ha | 14 to 38% less area in the register |
+| 4, 10, 13, 14, 18 | 1.62 to 9.83 ha | 14 to 37% less area in the register |
 
 The project was validated and registered. Field-measured areas can exceed register areas, and the register and LiDAR can both be wrong, so each item is a question.
 
