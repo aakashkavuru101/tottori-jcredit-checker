@@ -67,8 +67,6 @@ plots = join(register, load_plots(shapefile, set(register["keycode"])))
 
 Source files stay out of Git. [data/SOURCES.md](data/SOURCES.md) lists where to get them and their hashes.
 
-## Related project
-
-[Cedar](https://github.com/aakashkavuru101/Cedar-llm) maps tree species from Tottori's aerial photos. It installs this package to reuse the register join. This project does not depend on Cedar.
-
 Code is Apache-2.0. Source data follow their publishers' terms.
+
+This is an unofficial tool with no connection to the J-Credit Scheme or Tottori Prefecture.
