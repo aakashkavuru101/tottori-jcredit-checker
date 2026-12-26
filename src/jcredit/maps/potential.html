@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J-クレジット候補森林マップ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous">
+<style>
+:root { color-scheme: light; --ink: #191919; --soft: #666; --line: #ddd; --accent: #1757ac; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.6 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; color: var(--ink); background: #fff; }
+header { display: flex; gap: 16px; align-items: baseline; justify-content: space-between; padding: 14px 20px 0; }
+h1 { font-size: 20px; margin: 0; } h2 { font-size: 15px; margin: 22px 0 6px; }
+button { font: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+:is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#lead { margin: 4px 20px 12px; color: var(--soft); max-width: 60em; }
+fieldset { border: 0; margin: 0; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 6px 22px; border-block: 1px solid var(--line); }
+legend { position: absolute; clip-path: inset(50%); }
+label { cursor: pointer; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+#map { height: calc(100vh - 170px); min-height: 460px; background: #f4f4f2; }
+aside { padding: 16px 20px; overflow-y: auto; height: calc(100vh - 170px); min-height: 460px; }
+.total { font-size: 34px; font-weight: 600; line-height: 1.2; } .soft { color: var(--soft); font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 0 4px 8px; border-bottom: 1px solid var(--line); font-weight: normal; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; } thead th { color: var(--soft); font-size: 13px; }
+td button { border: 0; padding: 0; color: var(--accent); text-decoration: underline; }
+.key { background: #fff; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); line-height: 1.5; }
+.key i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+ul { padding-left: 1.2em; margin: 6px 0; }
+@media (max-width: 860px) { main { display: block; } #map { height: 60vh; min-height: 320px; } aside { height: auto; } }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><button id="lang" type="button"></button></header>
+<p id="lead"></p>
+<fieldset><legend id="filters"></legend>
+<label><input type="checkbox" id="planted" checked> <span></span></label>
+<label><input type="checkbox" id="cut" checked> <span></span></label>
+<label><input type="checkbox" id="none"> <span></span></label>
+<label><input type="checkbox" id="lidar"> <span></span></label>
+<label><input type="checkbox" id="town"> <span></span></label>
+</fieldset>
+<main><div id="map"></div>
+<aside>
+<div class="soft" id="totalLabel"></div><div class="total" id="total" aria-live="polite"></div><div class="soft" id="area"></div>
+<section id="detail" aria-live="polite"></section>
+<h2 id="topTitle"></h2><table><thead><tr id="head"></tr></thead><tbody id="top"></tbody></table>
+<h2 id="limitsTitle"></h2><ul class="soft" id="limits"></ul>
+<p class="soft" id="source"></p>
+</aside></main>
+<script id="data" type="application/json">__DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent);
+const kinds = ["planted", "cut", "none"];
+const steps = [[100, "#0e3d7e"], [50, "#1b64be"], [25, "#338ced"], [10, "#84b9f3"], [0, "#cce3fd"]];
+const words = {
+  ja: { title: `${data.town} J-クレジット候補森林マップ`, other: "English",
+    lead: "スギ・ヒノキ・カラマツの人工林について、CO₂吸収量のおおよその目安を示します。申請できるかどうかの判定ではありません。",
+    filters: "表示する森林", planted: "1990年4月以降に植栽（林齢から推定）", cut: "2007年以降に伐採記録があり、林が残っている（間伐の可能性）",
+    none: "森林簿に施業の記録がない", lidar: `航空レーザ（${data.survey}年）でも樹種が一致`, town: "市町村有林も含める（登録済みの可能性）",
+    totalLabel: "表示中の森林の吸収量の目安（年間・総量）", unit: "t-CO₂/年", area: (h, n) => `${h} ha・${n} 準林班`,
+    top: "吸収量の多い準林班", head: ["林班-準林班", "ha", "t-CO₂/年"], key: "準林班ごとの t-CO₂/年", more: "以上",
+    detail: "選択した準林班", species: "樹種（全体）", certified: "森林経営計画の認定（森林簿）", trees: { "スギ": "スギ", "ヒノキ": "ヒノキ", "カラマツ": "カラマツ" }, names: ["1990年4月以降に植栽", "2007年以降の伐採記録", "施業の記録なし"],
+    limitsTitle: "この地図でわからないこと", limits: [
+      "登録には、認定を受けた森林経営計画と、その区域全体の登録が原則として必要です。森林簿の認定欄は最新でない場合があります。",
+      "森林簿の伐採記録には種類がなく、間伐とは限りません。記録がない森林も、補助金の書類などで施業を確認できる場合や、今後の施業で対象になる場合があります。",
+      "主伐による排出量は差し引いていません。",
+      "成長量は森林簿の値です。申請には現地などでのモニタリングが必要です。",
+      "マツ、広葉樹、天然生林は含みません。"],
+    source: "出典：鳥取県「森林簿」「森林計画図」（令和7年4月1日時点）「樹種ポリゴン」を加工して作成（公共データ利用規約1.0）。鳥取県が作成・保証したものではありません。" },
+  en: { title: `${data.town} (Nichinan): possible J-Credit forests`, other: "日本語",
+    lead: "A rough guide to yearly CO₂ absorption by planted cedar, cypress and larch. It does not decide whether a forest can apply.",
+    filters: "Forests to show", planted: "Planted since April 1990 (from stand age)", cut: "Cut recorded since 2007, stand still there (possibly thinning)",
+    none: "No work recorded in the register", lidar: `Species also matches the ${data.survey} LiDAR map`, town: "Include municipal forest (may already be registered)",
+    totalLabel: "Rough yearly absorption of the forests shown (gross)", unit: "t-CO₂/yr", area: (h, n) => `${h} ha in ${n} areas`,
+    top: "Areas with the most absorption", head: ["Area", "ha", "t-CO₂/yr"], key: "t-CO₂/yr per area", more: "or more",
+    detail: "Selected area", species: "Species (all)", certified: "Certified plan, per register", trees: { "スギ": "cedar", "ヒノキ": "cypress", "カラマツ": "larch" }, names: ["Planted since April 1990", "Cut recorded since 2007", "No work recorded"],
+    limitsTitle: "What this map cannot tell you", limits: [
+      "A project needs a certified forest management plan and normally registers all of it. The register's certification field can be out of date.",
+      "The register does not say what kind of cut was made, so it may not be thinning. Forest with no record may still count, through subsidy papers or future work.",
+      "Emissions from final harvests are not subtracted.",
+      "Growth comes from the register. An application needs its own monitoring.",
+      "Pine, broadleaf and natural forest are left out."],
+    source: "Made by processing Tottori Prefecture's forest register and plan map (as of 1 April 2025) and species polygons, under Public Data License 1.0. Not made or endorsed by the prefecture." } };
+if (data.town !== "日南町") words.en.title = `${data.town}: possible J-Credit forests`;
+const el = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+let lang = "ja", chosen = null;
+const map = L.map("map", { preferCanvas: true });
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { maxZoom: 18,
+  attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>' }).addTo(map);
+const shade = t => steps.find(([least]) => t >= least)[1];
+for (const zone of data.zones) {
+  zone.layer = L.polygon(zone.shape, { weight: 0.6, color: "#fff", fillOpacity: 0.8 });
+  zone.layer.on("click", () => { chosen = zone; draw(); });
+  zone.layer.bindTooltip(() => `${zone.name}: ${fmt(zone.t)} ${words[lang].unit} / ${fmt(zone.ha, 1)} ha`, { sticky: true });
+}
+map.fitBounds(L.featureGroup(data.zones.map(zone => zone.layer)).getBounds());
+const key = L.control({ position: "bottomleft" });
+key.onAdd = () => Object.assign(L.DomUtil.create("div", "key"), { id: "key" });
+key.addTo(map);
+function row(cells, tag = "td") {
+  const line = document.createElement("tr");
+  for (const cell of cells) { const box = document.createElement(tag); box.append(cell); line.append(box); }
+  return line;
+}
+function draw() {
+  const w = words[lang], shown = kinds.map(kind => el(kind).checked);
+  for (const zone of data.zones) {
+    const cells = zone.cells.filter(([kind, town, ok]) => shown[kind] && (!town || el("town").checked) && (ok || !el("lidar").checked));
+    zone.ha = cells.reduce((sum, cell) => sum + cell[3], 0); zone.t = cells.reduce((sum, cell) => sum + cell[4], 0);
+    if (!zone.ha) { zone.layer.remove(); continue; }
+    zone.layer.setStyle({ fillColor: shade(zone.t), color: zone === chosen ? "#191919" : "#fff", weight: zone === chosen ? 2.5 : 0.6 }).addTo(map);
+  }
+  const visible = data.zones.filter(zone => zone.ha).sort((a, b) => b.t - a.t);
+  el("total").textContent = `${fmt(Math.round(visible.reduce((sum, zone) => sum + zone.t, 0) / 100) * 100)} ${w.unit}`;
+  el("area").textContent = w.area(fmt(visible.reduce((sum, zone) => sum + zone.ha, 0)), fmt(visible.length));
+  el("top").replaceChildren(...visible.slice(0, 10).map(zone => {
+    const open = Object.assign(document.createElement("button"), { type: "button", textContent: zone.name });
+    open.onclick = () => { chosen = zone; draw(); map.fitBounds(zone.layer.getBounds(), { maxZoom: 15 }); };
+    return row([open, fmt(zone.ha, 1), fmt(zone.t)]);
+  }));
+  el("detail").replaceChildren();
+  if (chosen) {
+    const table = document.createElement("table"), title = document.createElement("h2"), note = document.createElement("p");
+    title.textContent = `${w.detail}: ${chosen.name}`;
+    kinds.forEach((_, kind) => {
+      const cells = chosen.cells.filter(cell => cell[0] === kind);
+      table.append(row([w.names[kind], `${fmt(cells.reduce((s, c) => s + c[3], 0), 1)} ha`, fmt(cells.reduce((s, c) => s + c[4], 0))]));
+    });
+    note.className = "soft";
+    const colon = lang === "ja" ? "：" : ": ";
+    note.textContent = `${w.species}${colon}${Object.entries(chosen.species).map(([name, ha]) => `${w.trees[name]} ${fmt(ha, 1)} ha`).join(lang === "ja" ? "、" : ", ")} / ${w.certified}${colon}${fmt(chosen.certified, 1)} ha`;
+    el("detail").append(title, table, note);
+  }
+}
+function translate() {
+  const w = words[lang];
+  document.documentElement.lang = lang; document.title = w.title; el("lang").textContent = w.other;
+  for (const id of ["title", "lead", "filters", "totalLabel", "limitsTitle", "source"]) el(id).textContent = w[id];
+  for (const id of [...kinds, "lidar", "town"]) el(id).nextElementSibling.textContent = w[id];
+  el("topTitle").textContent = w.top; el("head").replaceChildren(...row(w.head, "th").children);
+  el("limits").replaceChildren(...w.limits.map(text => Object.assign(document.createElement("li"), { textContent: text })));
+  el("key").replaceChildren(w.key, ...steps.map(([least, color], i) => {
+    const line = document.createElement("div"), box = document.createElement("i");
+    box.style.background = color; line.append(box, i ? `${least}–${steps[i - 1][0]}` : `${least} ${w.more}`); return line;
+  }));
+  draw();
+}
+el("lang").onclick = () => { lang = lang === "ja" ? "en" : "ja"; translate(); };
+for (const id of [...kinds, "lidar", "town"]) el(id).onchange = draw;
+translate();
+</script>
+</body>
+</html>

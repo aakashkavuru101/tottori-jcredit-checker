@@ -5,7 +5,8 @@ Downloaded 2026-12-24. Files live under `data/raw/`, which Git ignores.
 | File | Source | SHA-256 | Terms |
 |---|---|---|---|
 | `tottori/r6shinrinbo_tottori.csv` (register as of 2025-04-01) | [森林簿](https://www.geospatial.jp/ckan/dataset/shinrinbo_tottori) | `19c0c37edf1d8f43642e978c4074fe524895439f9ffabba0667af77337f09da1` | Dataset page states PDL 1.0 unless noted, commercial use allowed. Author: 鳥取県 林政企画課 |
-| `tottori/r6shinrinkeikakuzu_tottori.zip` (map as of 2025-04-01) | [森林計画図](https://www.geospatial.jp/ckan/dataset/shinrinkeikakuzu_tottori) | `938f736b487772b68dc02b5b282aabbab946b029678387f3355dc9438b49c2a5` | `TODO: verify` on the dataset page |
+| `tottori/r6shinrinkeikakuzu_tottori.zip` (map as of 2025-04-01) | [森林計画図](https://www.geospatial.jp/ckan/dataset/shinrinkeikakuzu_tottori) | `938f736b487772b68dc02b5b282aabbab946b029678387f3355dc9438b49c2a5` | Dataset page states PDL 1.0 unless noted, commercial use allowed (checked 2026-12-27) |
+| `tottori/tree_species_31401.gpkg` (LiDAR species, Nichinan Town, surveyed 2018, downloaded 2026-12-27) | [樹種ポリゴン](https://www.geospatial.jp/ckan/dataset/tree_species_tottori) | `6d71c861c8375e33599355ccbf9bc47ae48b40794382d7e8a3952c9db0a7fb10` | Dataset page states PDL 1.0 unless noted, commercial use allowed |
 | `tottori/tree_species_31402.gpkg` (LiDAR species, Hino Town, surveyed 2019) | [樹種ポリゴン](https://www.geospatial.jp/ckan/dataset/tree_species_tottori) | `56f0db85fd3b578b589e5cbdd92f22adb44c14892619fafe6ffb1d4af98149d2` | Prefecture's open data terms |
 
 The J-Credit site returned 403 to command-line downloads on 2026-12-24. It opens in a normal browser.
