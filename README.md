@@ -10,6 +10,18 @@ A finding means "check this", never "this is wrong".
 
 **Status: working prototype with a local Japanese page.** On the official filled-in example it raises no findings and its own absorption figures match the form for all eight years. It has not been tried on a real application in progress. See [docs/precheck.md](docs/precheck.md).
 
+## Find candidate forests
+
+A map of planted forest in Nichinan, Tottori, with a rough yearly CO2 figure and the evidence of past work in the public register. It is a first look, not an eligibility decision. See [docs/potential.md](docs/potential.md).
+
+![Map of possible J-Credit forests in Nichinan](docs/nichinan-map.jpg)
+
+```sh
+uv run python -m jcredit.potential 日南町 --species tree_species_31401.gpkg --output data/work/nichinan.html
+```
+
+Map data: processed from Tottori Prefecture's 森林簿, 森林計画図 and 樹種ポリゴン (Public Data License 1.0). Background: [地理院タイル](https://maps.gsi.go.jp/development/ichiran.html).
+
 ## Use
 
 ```sh
@@ -55,8 +67,6 @@ plots = join(register, load_plots(shapefile, set(register["keycode"])))
 
 Source files stay out of Git. [data/SOURCES.md](data/SOURCES.md) lists where to get them and their hashes.
 
-## Related project
-
-[Cedar](https://github.com/aakashkavuru101/Cedar-llm) maps tree species from Tottori's aerial photos. It installs this package to reuse the register join. This project does not depend on Cedar.
-
 Code is Apache-2.0. Source data follow their publishers' terms.
+
+This is an unofficial tool with no connection to the J-Credit Scheme or Tottori Prefecture.
