@@ -44,7 +44,9 @@ def flagged(book, register=None):
 
 class PrecheckTest(unittest.TestCase):
     def test_clean_workbook_raises_nothing(self):
-        self.assertEqual({item["result"] for item in precheck(clean_book())}, {"ok"})
+        found = precheck(clean_book())
+        self.assertEqual({item["result"] for item in found}, {"ok"})
+        self.assertTrue(all(item["summary_ja"] != item["summary_en"] for item in found))
 
     def test_each_entry_error_is_caught(self):
         cases = {  # changed values of the first plot -> checks that must flag it
@@ -74,6 +76,15 @@ class PrecheckTest(unittest.TestCase):
         book.plots[2].values.update(area=25.0, group="2", plot_mark="")
         messages = [item["summary_en"] for item in precheck(book) if item["check"] == "GROUP"]
         self.assertTrue(any("needs 2 monitoring plots; 1 marked" in message for message in messages))
+
+    def test_findings_link_to_the_document_they_cite(self):
+        book = clean_book()
+        book.plots[0].values.update(area=8.0, plot_mark="", done_year=1985.0, used_year=1985.0)
+        for item in precheck(book):
+            rule = item["rule"]
+            wanted = "05_monitoring_shinrin_v3.12" if rule["clause"].startswith("モニタリング・算定規程") else (
+                "application/document" if rule["clause"].startswith("登録申請") else "FO-001_v6.6")
+            self.assertIn(wanted, rule["source_url"], item["check"])
 
     def test_duplicate_place(self):
         book = clean_book()
